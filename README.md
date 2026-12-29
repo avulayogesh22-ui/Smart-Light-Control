@@ -18,17 +18,19 @@ Energy savings have not been measured.
 
 ## Run the C example
 
-[light.c](src/light.c) isolates the decision logic so you can test it without a board. This educational example runs on a computer and does not include hardware drivers or the original board firmware.
+[light.c](src/light.c) is an interactive C11 simulation by Yogesh. It runs on a computer with simulated input. Board firmware and physical validation are separate.
 
 ```sh
-gcc -std=c11 -DTEST src/light.c -o check
-./check
+gcc -std=c11 -Wall -Wextra -pedantic src/light.c -o light
+./light
 ```
 
-The program exits silently when all assertions pass. Hardware behavior requires separate validation.
+Example input in prompt order: `1 39 0 0`. Expected output includes `Light: ON`.
+
+Run `python3 tests/check.py` from the repository root to compile and check sample inputs. The [previous inline assertions](https://github.com/avulayogesh22-ui/Smart-Light-Control/blob/f1766a0cabfb03b0d32d373b1cc7ed2177e140d5/src/light.c) apply to the earlier function API.
 
 ## Next iteration
 
 Separate auto/manual states, add PWM dimming and calibration, and resolve shared pin assignments.
 
-[View the project on my portfolio](https://avula-yogesh.dearpause16.chatgpt.site/projects/light) · Avula Yogesh
+[View the project on my portfolio](https://avulayogesh22-ui.github.io/projects/light/) · Avula Yogesh
